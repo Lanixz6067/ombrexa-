@@ -1304,51 +1304,21 @@ document.getElementById("clearCart")
   });
 
 
-// Customer reviews are handled by the Firebase module below.
-
-// FOOTER YEAR
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
-// INITIAL DISPLAY
-renderProducts();
-renderCart();
-</script>
-
-
-<script type="module">
-// OMBREXA CUSTOMER REVIEWS — Firebase Firestore
-// This uses the Firebase web configuration shown in your Firebase console.
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  onSnapshot,
-  query,
-  orderBy,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAjPKAfHrVNLS-s02Dam4pyK96J3ZrqQU",
-  authDomain: "ombrexa.firebaseapp.com",
-  projectId: "ombrexa",
-  storageBucket: "ombrexa.firebasestorage.app",
-  messagingSenderId: "508789132921",
-  appId: "1:508789132921:web:676c6b9454924786d7cea8",
-  measurementId: "G-2R6FDEMVHT"
-};
-
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-
+// CUSTOMER REVIEWS
+// Reviews are saved in this browser using localStorage.
 const reviewForm = document.getElementById("reviewForm");
 const reviewList = document.getElementById("reviewList");
 const reviewMessage = document.getElementById("reviewMessage");
 const starPicker = document.getElementById("starPicker");
 let selectedRating = 0;
 let reviews = [];
+
+try {
+  reviews = JSON.parse(localStorage.getItem("ombrexaReviews")) || [];
+  if (!Array.isArray(reviews)) reviews = [];
+} catch (error) {
+  reviews = [];
+}
 
 function updateStarPicker() {
   starPicker.querySelectorAll("button").forEach(button => {
@@ -1374,53 +1344,38 @@ function renderReviews() {
     return;
   }
 
-  reviews.forEach(review => {
+  [...reviews].reverse().forEach(review => {
     const card = document.createElement("article");
     card.className = "review-card";
 
     const heading = document.createElement("h3");
-    heading.textContent = review.name || "Customer";
+    heading.textContent = review.name;
 
     const stars = document.createElement("div");
     stars.className = "review-stars";
-    const rating = Math.max(1, Math.min(5, Number(review.rating) || 1));
-    stars.textContent = "★".repeat(rating) + "☆".repeat(5 - rating);
-    stars.setAttribute("aria-label", `${rating} out of 5 stars`);
+    stars.textContent = "★".repeat(review.rating) + "☆".repeat(5 - review.rating);
+    stars.setAttribute("aria-label", `${review.rating} out of 5 stars`);
 
     const message = document.createElement("p");
-    message.textContent = review.review || "";
+    message.textContent = review.text;
 
     const date = document.createElement("div");
     date.className = "review-meta";
-    const createdAt = review.createdAt;
-    date.textContent = createdAt && typeof createdAt.toDate === "function"
-      ? createdAt.toDate().toLocaleDateString()
-      : "Recently submitted";
+    date.textContent = review.date;
 
     card.append(heading, stars, message, date);
     reviewList.appendChild(card);
   });
 }
 
-// Live updates: all visitors see reviews stored in Firestore.
-const reviewsQuery = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
-onSnapshot(reviewsQuery, snapshot => {
-  reviews = snapshot.docs.map(doc => doc.data());
-  renderReviews();
-}, error => {
-  console.error("Firestore reviews could not be loaded:", error);
-  reviewList.innerHTML =
-    '<div class="no-reviews">Reviews could not load. Please try again later.</div>';
-});
-
-reviewForm.addEventListener("submit", async event => {
+reviewForm.addEventListener("submit", event => {
   event.preventDefault();
 
   const name = document.getElementById("reviewName").value.trim();
-  const review = document.getElementById("reviewText").value.trim();
+  const text = document.getElementById("reviewText").value.trim();
 
-  if (!name || name.length > 40 || !review || review.length > 500) {
-    reviewMessage.textContent = "Enter a name (up to 40 characters) and review (up to 500 characters).";
+  if (!name || !text) {
+    reviewMessage.textContent = "Please enter your name and review.";
     return;
   }
 
@@ -1429,33 +1384,37 @@ reviewForm.addEventListener("submit", async event => {
     return;
   }
 
-  const submitButton = reviewForm.querySelector(".submit-review");
-  submitButton.disabled = true;
-  submitButton.textContent = "SUBMITTING...";
-  reviewMessage.textContent = "";
+  reviews.push({
+    name: name,
+    rating: selectedRating,
+    text: text,
+    date: new Date().toLocaleDateString()
+  });
 
   try {
-    await addDoc(collection(db, "reviews"), {
-      name,
-      rating: selectedRating,
-      review,
-      createdAt: serverTimestamp()
-    });
-
-    reviewForm.reset();
-    selectedRating = 0;
-    updateStarPicker();
-    reviewMessage.textContent = "Thank you. Your review has been submitted.";
+    localStorage.setItem("ombrexaReviews", JSON.stringify(reviews));
   } catch (error) {
-    console.error("Review could not be saved:", error);
-    reviewMessage.textContent =
-      "Review could not be saved. Check your Firestore rules and internet connection.";
-  } finally {
-    submitButton.disabled = false;
-    submitButton.textContent = "SUBMIT REVIEW";
+    reviewMessage.textContent = "Could not save the review in this browser.";
+    reviews.pop();
+    return;
   }
-});
-</script>
 
+  renderReviews();
+  reviewForm.reset();
+  selectedRating = 0;
+  updateStarPicker();
+  reviewMessage.textContent = "Thank you. Your review has been added.";
+});
+
+renderReviews();
+
+// FOOTER YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// INITIAL DISPLAY
+renderProducts();
+renderCart();
+</script>
 </body>
 </html>
