@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OMBREXA | Form · Fit · Identity</title>
+
 <style>
 :root {
   --black: #080808;
@@ -244,6 +244,25 @@ section {
   border-color: var(--gold);
 }
 
+/* PRODUCT VISIBILITY + DARK INPUT PLACEHOLDERS */
+
+.filters input::placeholder {
+  color: #888;
+  opacity: 1;
+}
+
+.product-grid {
+  min-height: 180px;
+}
+
+.product-card {
+  min-width: 0;
+}
+
+.product-image img {
+  color: #aaa;
+}
+
 /* PRODUCT CARDS */
 
 .product-grid {
@@ -292,6 +311,12 @@ section {
   font-size: 14px;
   margin: 8px 0;
   min-height: 34px;
+}
+
+.product-price {
+  color: #bbb;
+  font-size: 12px;
+  margin-bottom: 12px;
 }
 
 .product-price {
@@ -472,30 +497,34 @@ footer strong {
   letter-spacing: 3px;
 }
 
-
 /* REVIEWS */
+
 .reviews-section {
   background: #0e0e0e;
   border-top: 1px solid var(--border);
 }
+
 .review-layout {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 25px;
   align-items: start;
 }
+
 .review-form,
 .review-card {
   background: #151515;
   border: 1px solid var(--border);
   padding: 22px;
 }
+
 .review-form label {
   display: block;
   color: #ddd;
   font-size: 12px;
   margin: 14px 0 7px;
 }
+
 .review-form input,
 .review-form textarea {
   width: 100%;
@@ -505,18 +534,22 @@ footer strong {
   padding: 12px;
   outline: none;
 }
+
 .review-form input:focus,
 .review-form textarea:focus {
   border-color: var(--gold);
 }
+
 .review-form textarea {
   min-height: 110px;
   resize: vertical;
 }
+
 .star-picker {
   display: flex;
   gap: 7px;
 }
+
 .star-picker button {
   border: 0;
   background: transparent;
@@ -524,10 +557,12 @@ footer strong {
   font-size: 27px;
   padding: 0 2px;
 }
+
 .star-picker button.selected,
 .review-stars {
   color: var(--gold);
 }
+
 .submit-review {
   width: 100%;
   margin-top: 16px;
@@ -538,14 +573,17 @@ footer strong {
   font-weight: bold;
   letter-spacing: 1px;
 }
+
 .review-list {
   display: grid;
   gap: 12px;
 }
+
 .review-card h3 {
   margin: 0 0 7px;
   font-size: 14px;
 }
+
 .review-card p {
   color: #bbb;
   line-height: 1.6;
@@ -553,27 +591,25 @@ footer strong {
   margin-bottom: 0;
   overflow-wrap: anywhere;
 }
+
 .review-meta {
   color: #777;
   font-size: 11px;
   margin-top: 9px;
 }
+
 .no-reviews {
   border: 1px dashed #333;
   color: #888;
   padding: 25px;
   text-align: center;
 }
+
 .review-message {
   color: var(--gold);
   font-size: 12px;
   min-height: 16px;
   margin-top: 10px;
-}
-@media (max-width: 650px) {
-  .review-layout {
-    grid-template-columns: 1fr;
-  }
 }
 
 /* TABLET */
@@ -595,6 +631,10 @@ footer strong {
 /* MOBILE */
 
 @media (max-width: 650px) {
+  .review-layout {
+    grid-template-columns: 1fr;
+  }
+
   header {
     padding: 13px 4%;
   }
@@ -653,238 +693,123 @@ footer strong {
 }
 </style>
 </head>
+  <body>
 
-<body>
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">OMBREXA</a>
 
-  <!-- HEADER -->
-  <header>
-    <a href="#" class="logo">OMBREXA</a>
+  <nav>
+    <a href="#shop">SHOP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#reviews">REVIEWS</a>
 
-    <nav>
-      <a href="#shop">SHOP</a>
-      <a href="#about">ABOUT</a>
-      <a href="#reviews">REVIEWS</a>
+    <button class="cart-button"
+      onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
+      CART
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </nav>
+</header>
 
-      <button class="cart-button"
-        onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">
-        CART
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
-    </nav>
-  </header>
+<!-- HERO -->
+<main>
+  <section class="hero">
+    <div class="hero-content">
 
-  <!-- HERO -->
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">FORM · FIT · IDENTITY</div>
+      <div class="eyebrow">FORM · FIT · IDENTITY</div>
 
-        <h1>
-          MORE THAN<br>
-          <span>FASHION.</span>
-        </h1>
+      <h1>
+        MORE THAN<br>
+        <span>FASHION.</span>
+      </h1>
 
-        <p>
-          Discover everyday essentials, timeless streetwear and
-          statement pieces. Find your fit. Build your identity.
-        </p>
+      <p>
+        Discover everyday essentials, timeless streetwear and
+        statement pieces. Find your fit. Build your identity.
+      </p>
 
-        <a href="#shop" class="gold-button">
-          EXPLORE COLLECTION
-        </a>
+      <a href="#shop" class="gold-button">
+        EXPLORE COLLECTION
+      </a>
+
+    </div>
+  </section>
+
+  <!-- BRAND STRIP -->
+  <div class="brand-strip">
+    FORM · FIT · IDENTITY &nbsp; — &nbsp; OMBREXA
+  </div>
+
+  <!-- SHOP -->
+  <section id="shop">
+
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">THE COLLECTION</div>
+        <h2>Find Your <span class="gold">Style</span></h2>
       </div>
-    </section>
 
-    <!-- BRAND STRIP -->
-    <div class="brand-strip">
-      FORM · FIT · IDENTITY &nbsp; — &nbsp; OMBREXA
+      <p id="productCount">Products</p>
     </div>
 
-    <!-- SHOP -->
-    <section id="shop">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">THE COLLECTION</div>
-          <h2>Find Your <span class="gold">Style</span></h2>
-        </div>
+    <!-- SEARCH AND FILTERS -->
+    <div class="filters">
 
-        <p id="productCount">Products</p>
-      </div>
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search products..."
+        aria-label="Search products"
+      >
 
-      <!-- SEARCH AND FILTERS -->
-      <div class="filters">
-        <input
-          id="searchInput"
-          type="search"
-          placeholder="Search products..."
-          aria-label="Search products"
-        >
+      <select id="categoryFilter" aria-label="Filter by category">
+        <option value="all">All Categories</option>
+        <option value="knitwear">Quarter Zips</option>
+        <option value="football">Football Jerseys</option>
+        <option value="stripes">Striped Shirts</option>
+        <option value="jackets">Retro Jackets</option>
+        <option value="shoes">Footwear</option>
+      </select>
 
-        <select id="categoryFilter" aria-label="Filter by category">
-          <option value="all">All Categories</option>
-          <option value="knitwear">Quarter Zips</option>
-          <option value="football">Football Jerseys</option>
-          <option value="stripes">Striped Shirts</option>
-          <option value="jackets">Retro Jackets</option>
-          <option value="shoes">Footwear</option>
-        </select>
+      <select id="shoeFilter" aria-label="Filter footwear type">
+        <option value="all">All Footwear</option>
+        <option value="sneakers">Sneakers</option>
+        <option value="sports">Sports & Walking</option>
+        <option value="loafers">Loafers & Slides</option>
+        <option value="boots">Boots</option>
+      </select>
 
-        <select id="shoeFilter" aria-label="Filter footwear type">
-          <option value="all">All Footwear</option>
-          <option value="sneakers">Sneakers</option>
-          <option value="sports">Sports & Walking</option>
-          <option value="loafers">Loafers & Slides</option>
-          <option value="boots">Boots</option>
-        </select>
-      </div>
+    </div>
 
-      <!-- CATEGORY BUTTONS -->
-      <div class="category-pills" id="categoryPills">
-        <button class="active" data-category="all">All</button>
-        <button data-category="knitwear">Quarter Zips</button>
-        <button data-category="football">Football</button>
-        <button data-category="stripes">Stripes</button>
-        <button data-category="jackets">Jackets</button>
-        <button data-category="shoes">Shoes</button>
-      </div>
+    <!-- CATEGORY BUTTONS -->
+    <div class="category-pills" id="categoryPills">
 
-      <!-- PRODUCTS ARE GENERATED BY JAVASCRIPT -->
-      <div class="product-grid" id="productGrid"></div>
-    </section>
+      <button class="active" data-category="all">All</button>
 
-    <!-- CART -->
-    <section class="cart-section" id="cart">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">YOUR SELECTION</div>
-          <h2>Your <span class="gold">Cart</span></h2>
-        </div>
+      <button data-category="knitwear">Quarter Zips</button>
 
-        <p>Review your items before ordering</p>
-      </div>
+      <button data-category="football">Football</button>
 
-      <div class="cart-layout">
+      <button data-category="stripes">Stripes</button>
 
-        <!-- CART ITEMS ARE GENERATED BY JAVASCRIPT -->
-        <div class="cart-items" id="cartItems"></div>
+      <button data-category="jackets">Jackets</button>
 
-        <!-- ORDER SUMMARY -->
-        <div class="cart-summary">
-          <h3>Order Summary</h3>
+      <button data-category="shoes">Shoes</button>
 
-          <p id="cartSummaryText">
-            Your cart is empty.
-          </p>
+    </div>
 
-          <p>
-            Prices and size availability will be confirmed by OMBREXA.
-          </p>
+    <!-- PRODUCTS WILL APPEAR HERE -->
+    <div class="product-grid" id="productGrid"></div>
 
-          <textarea
-            id="orderNote"
-            class="cart-note"
-            placeholder="Your name, delivery location or other order notes"
-          ></textarea>
+  </section>
+  <script>
 
-          <button class="whatsapp-button" id="whatsappOrder">
-            ORDER VIA WHATSAPP
-          </button>
-
-          <button class="clear-button" id="clearCart">
-            Clear Cart
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ABOUT -->
-    <section id="about">
-      <div class="about">
-        <div class="eyebrow">ABOUT OMBREXA</div>
-
-        <h2>
-          Wear Your <span class="gold">Identity.</span>
-        </h2>
-
-        <p>
-          OMBREXA brings together carefully selected styles for people
-          who value fit, comfort and individuality. From everyday
-          essentials to statement footwear, choose pieces that reflect
-          your own style.
-        </p>
-
-        <p class="gold">
-          FORM · FIT · IDENTITY
-        </p>
-      </div>
-    </section>
-
-
-    <!-- REVIEWS -->
-    <section class="reviews-section" id="reviews">
-      <div class="section-heading">
-        <div>
-          <div class="eyebrow">CUSTOMER FEEDBACK</div>
-          <h2>Reviews & <span class="gold">Ratings</span></h2>
-        </div>
-        <p>Share your OMBREXA experience</p>
-      </div>
-
-      <div class="review-layout">
-        <form class="review-form" id="reviewForm">
-          <h3>Write a Review</h3>
-
-          <label for="reviewName">Your name</label>
-          <input id="reviewName" type="text" maxlength="40"
-            placeholder="Enter your name" required>
-
-          <label>Your rating</label>
-          <div class="star-picker" id="starPicker" aria-label="Choose a rating">
-            <button type="button" data-rating="1" aria-label="1 star">★</button>
-            <button type="button" data-rating="2" aria-label="2 stars">★</button>
-            <button type="button" data-rating="3" aria-label="3 stars">★</button>
-            <button type="button" data-rating="4" aria-label="4 stars">★</button>
-            <button type="button" data-rating="5" aria-label="5 stars">★</button>
-          </div>
-
-          <label for="reviewText">Your review</label>
-          <textarea id="reviewText" maxlength="500"
-            placeholder="Tell us about your experience..." required></textarea>
-
-          <button class="submit-review" type="submit">SUBMIT REVIEW</button>
-          <div class="review-message" id="reviewMessage" role="status"></div>
-        </form>
-
-        <div>
-          <h3>Customer Reviews</h3>
-          <div class="review-list" id="reviewList">
-            <div class="no-reviews">No reviews yet. Be the first to share your experience.</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <strong>OMBREXA</strong>
-
-    <p>More than fashion.</p>
-
-    <p>Thaliparamba, Kannur, Kerala</p>
-
-    <p>
-      © <span id="year"></span> OMBREXA. All rights reserved.
-    </p>
-  </footer>
-
-<script>
-// OMBREXA PRODUCT DATA
-// name, category, shoe type, image URL
+// OMBREXA PRODUCT DATABASE
+// Name, category, shoe type, image URL
 
 const products = [
+
   // QUARTER ZIPS
   ["Pink Quarter Zip","knitwear","","https://i.ibb.co/hJrGDdh4/Screenshot-20261128-185609.png"],
   ["Navy Quarter Zip","knitwear","","https://i.ibb.co/v4F5LzYk/Screenshot-20261128-185641.png"],
@@ -930,4 +855,593 @@ const products = [
   // FOOTWEAR
   ["Olive Casual Slides","shoes","loafers","https://i.ibb.co/TBFTs3M7/Screenshot-20261128-215652.png"],
   ["Grey Slip-On","shoes","sports","https://i.ibb.co/qLp4fkvG/Screenshot-20261128-215632.png"],
-  ["Black Slip-On","shoes","sports","https://i.ibb.co/gbcT
+  ["Black Slip-On","shoes","sports","https://i.ibb.co/gbcTN8F1/Screenshot-20261128-215623.png"],
+  ["Black Blue Retro Sneakers","shoes","sneakers","https://i.ibb.co/QFw6dfrK/Screenshot-20261128-215603.png"],
+  ["Grey Running Trainers","shoes","sports","https://i.ibb.co/6VjsHBY/Screenshot-20261128-215614.png"],
+  ["Silver Retro Sneakers","shoes","sneakers","https://i.ibb.co/PZcMcMNr/Screenshot-20261128-215553.png"],
+  ["Black Campus Style","shoes","sneakers","https://i.ibb.co/JDhPhVX/Screenshot-20261128-215545.png"],
+  ["All Black Low-Top","shoes","sneakers","https://i.ibb.co/7JwfvgTb/Screenshot-20261128-215536.png"],
+  ["Red High-Top","shoes","sneakers","https://i.ibb.co/5gcYxs9T/Screenshot-20261128-215528.png"],
+  ["White Black Classic","shoes","sneakers","https://i.ibb.co/h14g1JR7/Screenshot-20261128-215520.png"],
+  ["Black White Sport","shoes","sneakers","https://i.ibb.co/TxxXF4j1/Screenshot-20261128-215510.png"],
+  ["Brown Formal Loafers","shoes","loafers","https://i.ibb.co/jkDqRTY7/Screenshot-20261128-215501.png"],
+  ["Black Chelsea Boots","shoes","boots","https://i.ibb.co/vvjw4XBH/Screenshot-20261128-215453.png"],
+  ["Black Yellow Retro","shoes","sneakers","https://i.ibb.co/Y49nZh2D/Screenshot-20261128-215445.png"]
+
+];
+
+  // WHATSAPP NUMBER
+const WHATSAPP_NUMBER = "918714580814";
+
+const categoryNames = {
+  knitwear: "Quarter Zips",
+  football: "Football Jerseys",
+  stripes: "Striped Shirts",
+  jackets: "Retro Jackets",
+  shoes: "Footwear"
+};
+
+const shoeNames = {
+  sneakers: "Sneakers",
+  sports: "Sports & Walking",
+  loafers: "Loafers & Slides",
+  boots: "Boots"
+};
+
+// HTML ELEMENTS
+const productGrid = document.getElementById("productGrid");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+const shoeFilter = document.getElementById("shoeFilter");
+const productCount = document.getElementById("productCount");
+
+const cartItemsElement = document.getElementById("cartItems");
+const cartCountElement = document.getElementById("cartCount");
+const cartSummaryText = document.getElementById("cartSummaryText");
+
+let activeCategory = "all";
+let cart = [];
+
+try {
+  cart = JSON.parse(localStorage.getItem("ombrexaCart")) || [];
+} catch (error) {
+  cart = [];
+}
+
+// SIZE OPTIONS
+function getSizeOptions(product) {
+  if (product[1] === "shoes") {
+    return ["6", "7", "8", "9", "10"];
+  }
+
+  return ["S", "M", "L", "XL", "XXL"];
+}
+
+// DISPLAY PRODUCTS
+function renderProducts() {
+  const search = searchInput.value.trim().toLowerCase();
+  const selectedCategory = categoryFilter.value;
+  const selectedShoe = shoeFilter.value;
+
+  const filtered = products
+    .map((product, index) => ({ product, index }))
+    .filter(({ product }) => {
+
+      const nameMatch = product[0].toLowerCase().includes(search);
+
+      const categoryMatch =
+        selectedCategory === "all" ||
+        product[1] === selectedCategory;
+
+      const pillMatch =
+        activeCategory === "all" ||
+        product[1] === activeCategory;
+
+      const shoeMatch =
+        product[1] !== "shoes" ||
+        selectedShoe === "all" ||
+        product[2] === selectedShoe;
+
+      return nameMatch &&
+        categoryMatch &&
+        pillMatch &&
+        shoeMatch;
+    });
+
+  productGrid.innerHTML = "";
+  productCount.textContent = `${filtered.length} products`;
+
+  if (filtered.length === 0) {
+    productGrid.innerHTML =
+      '<div class="empty-products">No products found. Try another search.</div>';
+    return;
+  }
+
+  filtered.forEach(({ product, index }) => {
+
+    const name = product[0];
+    const category = product[1];
+    const shoeType = product[2];
+    const image = product[3];
+
+    const categoryLabel = category === "shoes"
+      ? shoeNames[shoeType]
+      : categoryNames[category];
+
+    const sizeOptions = getSizeOptions(product)
+      .map(size => `<option value="${size}">${size}</option>`)
+      .join("");
+
+    const card = document.createElement("article");
+    card.className = "product-card";
+
+    card.innerHTML = `
+      <div class="product-image">
+        <img src="${image}" alt="${name}" loading="lazy"
+          onerror="this.style.opacity='.25';this.alt='Image unavailable';">
+      </div>
+
+      <div class="product-info">
+        <div class="product-category">${categoryLabel}</div>
+        <h3>${name}</h3>
+        <div class="product-price">Price on enquiry</div>
+
+        <select class="size-select" id="size-${index}">
+          <option value="">Select size</option>
+          ${sizeOptions}
+        </select>
+
+        <button class="add-button" data-add="${index}">
+          ADD TO CART
+        </button>
+      </div>
+    `;
+
+    productGrid.appendChild(card);
+  });
+}
+
+// SAVE CART
+function saveCart() {
+  try {
+    localStorage.setItem("ombrexaCart", JSON.stringify(cart));
+  } catch (error) {
+    console.warn("Cart could not be saved.");
+  }
+}
+
+// ADD PRODUCT
+function addToCart(index) {
+  const product = products[index];
+  const sizeSelect = document.getElementById(`size-${index}`);
+  const size = sizeSelect.value;
+
+  if (!size) {
+    alert("Please select a size first.");
+    sizeSelect.focus();
+    return;
+  }
+
+  const key = `${index}-${size}`;
+  const existing = cart.find(item => item.key === key);
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      key: key,
+      index: index,
+      name: product[0],
+      size: size,
+      image: product[3],
+      quantity: 1
+    });
+  }
+
+  saveCart();
+  renderCart();
+}
+
+// CHANGE QUANTITY
+function changeQuantity(key, amount) {
+  const item = cart.find(entry => entry.key === key);
+
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(entry => entry.key !== key);
+  }
+
+  saveCart();
+  renderCart();
+}
+
+// REMOVE PRODUCT
+function removeFromCart(key) {
+  cart = cart.filter(item => item.key !== key);
+
+  saveCart();
+  renderCart();
+}
+
+// DISPLAY CART
+function renderCart() {
+  cartItemsElement.innerHTML = "";
+
+  const totalQuantity = cart.reduce(
+    (sum, item) => sum + item.quantity,
+    0
+  );
+
+  cartCountElement.textContent = totalQuantity;
+
+  if (cart.length === 0) {
+    cartItemsElement.innerHTML =
+      '<div class="empty-cart">Your cart is empty. Add products from the collection.</div>';
+
+    cartSummaryText.textContent = "Your cart is empty.";
+    return;
+  }
+
+  cart.forEach(item => {
+
+    const row = document.createElement("div");
+    row.className = "cart-item";
+
+    row.innerHTML = `
+      <img src="${item.image}" alt="${item.name}">
+
+      <div>
+        <h4>${item.name}</h4>
+        <small>Size: ${item.size} · Price on enquiry</small>
+
+        <div class="quantity-controls">
+          <button data-minus="${item.key}">−</button>
+          <span>${item.quantity}</span>
+          <button data-plus="${item.key}">+</button>
+        </div>
+
+        <button class="remove-button" data-remove="${item.key}">
+          Remove
+        </button>
+      </div>
+
+      <small>× ${item.quantity}</small>
+    `;
+
+    cartItemsElement.appendChild(row);
+  });
+
+  cartSummaryText.textContent =
+    `${totalQuantity} item(s) selected. Prices will be confirmed by WhatsApp.`;
+}
+
+// WHATSAPP ORDER
+function createWhatsAppOrder() {
+
+  if (cart.length === 0) {
+    alert("Your cart is empty. Add a product before ordering.");
+    return;
+  }
+
+  const note = document.getElementById("orderNote").value.trim();
+
+  let message =
+    "Hello OMBREXA! I would like to enquire about these products:\n\n";
+
+  cart.forEach((item, index) => {
+    message += `${index + 1}. ${item.name}\n`;
+    message += `Size: ${item.size}\n`;
+    message += `Quantity: ${item.quantity}\n`;
+    message += "Price: Please confirm\n\n";
+  });
+
+  message +=
+    "Please confirm the price, size availability and delivery details.";
+
+  if (note) {
+    message += `\n\nOrder notes: ${note}`;
+  }
+
+  const whatsappURL =
+    `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+
+  window.open(whatsappURL, "_blank");
+}
+
+// SEARCH
+searchInput.addEventListener("input", renderProducts);
+
+// CATEGORY DROPDOWN
+categoryFilter.addEventListener("change", () => {
+  activeCategory = "all";
+  updatePills();
+  renderProducts();
+});
+
+// SHOE FILTER
+shoeFilter.addEventListener("change", renderProducts);
+
+// CATEGORY BUTTONS
+document.getElementById("categoryPills")
+  .addEventListener("click", event => {
+
+    const button = event.target.closest("button[data-category]");
+
+    if (!button) return;
+
+    activeCategory = button.dataset.category;
+    categoryFilter.value = activeCategory;
+
+    updatePills();
+    renderProducts();
+  });
+
+// UPDATE ACTIVE CATEGORY
+function updatePills() {
+  document.querySelectorAll("#categoryPills button")
+    .forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.category === activeCategory
+      );
+    });
+}
+
+// ADD TO CART BUTTONS
+productGrid.addEventListener("click", event => {
+  const button = event.target.closest("[data-add]");
+
+  if (button) {
+    addToCart(Number(button.dataset.add));
+  }
+});
+
+// CART BUTTONS
+cartItemsElement.addEventListener("click", event => {
+
+  const minus = event.target.closest("[data-minus]");
+  const plus = event.target.closest("[data-plus]");
+  const remove = event.target.closest("[data-remove]");
+
+  if (minus) {
+    changeQuantity(minus.dataset.minus, -1);
+  }
+
+  if (plus) {
+    changeQuantity(plus.dataset.plus, 1);
+  }
+
+  if (remove) {
+    removeFromCart(remove.dataset.remove);
+  }
+});
+
+// WHATSAPP BUTTON
+document.getElementById("whatsappOrder")
+  .addEventListener("click", createWhatsAppOrder);
+
+// CLEAR CART
+document.getElementById("clearCart")
+  .addEventListener("click", () => {
+
+    if (cart.length === 0) return;
+
+    if (confirm("Clear all items from your cart?")) {
+      cart = [];
+      saveCart();
+      renderCart();
+    }
+  });
+
+// FOOTER YEAR
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// INITIAL DISPLAY
+renderProducts();
+renderCart();
+
+</script>
+  
+
+<script type="module">
+// OMBREXA CUSTOMER REVIEWS — Firebase Firestore
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
+
+// FIREBASE CONFIGURATION
+const firebaseConfig = {
+  apiKey: "AIzaSyAjPKAfHrVNLS-s02Dam4yK96J3ZrqQU",
+  authDomain: "ombrexa.firebaseapp.com",
+  projectId: "ombrexa",
+  storageBucket: "ombrexa.firebasestorage.app",
+  messagingSenderId: "508789132921",
+  appId: "1:508789132921:web:676c6b9454924786d7cea8",
+  measurementId: "G-2R6FDEMVHT"
+};
+
+// CONNECT TO FIREBASE
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// REVIEW ELEMENTS
+const reviewForm = document.getElementById("reviewForm");
+const reviewList = document.getElementById("reviewList");
+const reviewMessage = document.getElementById("reviewMessage");
+const starPicker = document.getElementById("starPicker");
+
+let selectedRating = 0;
+let reviews = [];
+
+// UPDATE STAR SELECTION
+function updateStarPicker() {
+  starPicker.querySelectorAll("button").forEach(button => {
+    const isSelected =
+      Number(button.dataset.rating) <= selectedRating;
+
+    button.classList.toggle("selected", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+}
+
+// SELECT STAR RATING
+starPicker.addEventListener("click", event => {
+  const button = event.target.closest("button[data-rating]");
+
+  if (!button) return;
+
+  selectedRating = Number(button.dataset.rating);
+  updateStarPicker();
+});
+
+// DISPLAY REVIEWS
+function renderReviews() {
+  reviewList.innerHTML = "";
+
+  if (reviews.length === 0) {
+    reviewList.innerHTML =
+      '<div class="no-reviews">No reviews yet. Be the first to share your experience.</div>';
+    return;
+  }
+
+  reviews.forEach(review => {
+    const card = document.createElement("article");
+    card.className = "review-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = review.name || "Customer";
+
+    const stars = document.createElement("div");
+    stars.className = "review-stars";
+
+    const rating = Math.max(
+      1,
+      Math.min(5, Number(review.rating) || 1)
+    );
+
+    stars.textContent =
+      "★".repeat(rating) + "☆".repeat(5 - rating);
+
+    stars.setAttribute(
+      "aria-label",
+      `${rating} out of 5 stars`
+    );
+
+    const message = document.createElement("p");
+    message.textContent = review.review || "";
+
+    const date = document.createElement("div");
+    date.className = "review-meta";
+
+    const createdAt = review.createdAt;
+
+    date.textContent =
+      createdAt && typeof createdAt.toDate === "function"
+        ? createdAt.toDate().toLocaleDateString()
+        : "Recently submitted";
+
+    card.append(heading, stars, message, date);
+    reviewList.appendChild(card);
+  });
+}
+
+// LIVE FIREBASE REVIEW UPDATES
+const reviewsQuery = query(
+  collection(db, "reviews"),
+  orderBy("createdAt", "desc")
+);
+
+onSnapshot(
+  reviewsQuery,
+  snapshot => {
+    reviews = snapshot.docs.map(doc => doc.data());
+    renderReviews();
+  },
+  error => {
+    console.error("Firestore reviews could not be loaded:", error);
+
+    reviewList.innerHTML =
+      '<div class="no-reviews">Reviews could not load. Please try again later.</div>';
+  }
+);
+
+// SUBMIT REVIEW
+reviewForm.addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const name = document
+    .getElementById("reviewName")
+    .value.trim();
+
+  const review = document
+    .getElementById("reviewText")
+    .value.trim();
+
+  if (
+    !name ||
+    name.length > 40 ||
+    !review ||
+    review.length > 500
+  ) {
+    reviewMessage.textContent =
+      "Enter a name (up to 40 characters) and review (up to 500 characters).";
+    return;
+  }
+
+  if (selectedRating < 1 || selectedRating > 5) {
+    reviewMessage.textContent =
+      "Please select a star rating.";
+    return;
+  }
+
+  const submitButton =
+    reviewForm.querySelector(".submit-review");
+
+  submitButton.disabled = true;
+  submitButton.textContent = "SUBMITTING...";
+  reviewMessage.textContent = "";
+
+  try {
+    await addDoc(collection(db, "reviews"), {
+      name,
+      rating: selectedRating,
+      review,
+      createdAt: serverTimestamp()
+    });
+
+    reviewForm.reset();
+    selectedRating = 0;
+    updateStarPicker();
+
+    reviewMessage.textContent =
+      "Thank you. Your review has been submitted.";
+
+  } catch (error) {
+    console.error("Review could not be saved:", error);
+
+    reviewMessage.textContent =
+      "Review could not be saved. Check your Firestore rules and internet connection.";
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "SUBMIT REVIEW";
+  }
+});
+
+</script>
+
+</body>
+</html>
